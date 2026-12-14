@@ -7,6 +7,7 @@ on:
   push:
     branches:
       - main
+      - secure-boot-rebase
     tags:
       - v*
     paths-ignore:
@@ -32,8 +33,10 @@ jobs:
       contents: read
       packages: write
     # Condition: Run on push to main, published release, OR PR with 'ok-to-image' label
+    # Custom: specfic feature branch build added for debugging purposes (C&H)
     if: |
       github.event_name == 'push' || 
+      github.ref == 'secure-boot-rebase' || 
       (github.event_name == 'pull_request' && contains(github.event.pull_request.labels.*.name, 'ok-to-image')) ||
       (github.event_name == 'release' && github.event.action == 'published')
     runs-on: ubuntu-latest
